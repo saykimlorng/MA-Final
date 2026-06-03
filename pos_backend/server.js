@@ -13,8 +13,8 @@ connectDB();
 
 // Mount API Route Middleware Handlers
 app.use('/api/auth', require('./routes/auth.js'));
-app.use('/api/product', require('./routes/product.js'));
-app.use('/api/order', require('./routes/order.js'));
+app.use('/api/products', require('./routes/product.js'));
+app.use('/api/orders', require('./routes/order.js'));
 
 app.get('/', (req, res) => {
     res.send('POS Backend Server running with API routes mounted!');

@@ -189,9 +189,12 @@ class App {
     );
     print('------------------------------------------------------------');
     for (var prod in products) {
-      print(
-        '${prod.id!.padRight(25)} | ${prod.title!.padRight(35)} | \$${prod.price!.toStringAsFixed(2).padRight(9)} | ${prod.stockQuantity!.toString().padRight(6)}',
-      );
+      final idText = (prod.id ?? 'Unknown ID').padRight(25).substring(0, 25);
+      final titleText = (prod.title ?? 'Untitled').padRight(35).substring(0, 35);
+      final priceText = '\$${(prod.price ?? 0).toStringAsFixed(2)}'.padRight(10);
+      final stockText = (prod.stockQuantity?.toString() ?? '0').padRight(6);
+
+      print('$idText | $titleText | $priceText | $stockText');
     }
     print('------------------------------------------------------------');
   }
@@ -201,11 +204,13 @@ class App {
     Product? prod = await _productService.getProductDetails(id: id);
     if (prod != null) {
       print('\n📦 PRODUCT SPECIFICATIONS DETAIL RECORD:');
-      print('• DB Reference ID: ${prod.id!}');
-      print('• Title Identity: ${prod.title!}');
-      print('• Price Matrix:   \$${prod.price!.toStringAsFixed(2)}');
-      print('• Stock Balance:  ${prod.stockQuantity!.toString()} items left');
-      print('• Category Rel:   ${prod.categoryId!}');
+      print('• DB Reference ID: ${prod.id ?? 'N/A'}');
+      print('• Title Identity: ${prod.title ?? 'N/A'}');
+      print('• Price Matrix:   \$${(prod.price ?? 0).toStringAsFixed(2)}');
+      print('• Stock Balance:  ${prod.stockQuantity?.toString() ?? '0'} items left');
+      print('• Category Rel:   ${prod.categoryId ?? 'N/A'}');
+    } else {
+      print('\n❌ Product not found or the entered ID is invalid. Please verify the ID and try again.');
     }
   }
 

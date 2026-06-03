@@ -14,11 +14,13 @@ class Product {
   });
 
   Product.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
-    title = json['title'];
-    price = json['price'];
-    stockQuantity = json['stock_quantity'];
-    categoryId = json['category_id'];
+    id = json['_id']?.toString() ?? json['id']?.toString();
+    title = json['title']?.toString();
+    price = json['price'] != null ? double.tryParse(json['price'].toString()) : null;
+    stockQuantity = json['stock_quantity'] != null
+        ? int.tryParse(json['stock_quantity'].toString())
+        : null;
+    categoryId = json['category_id']?.toString();
   }
 
   Map<String, dynamic> toJson() {
